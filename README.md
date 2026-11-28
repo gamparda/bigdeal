@@ -12,6 +12,21 @@ npm start            # http://localhost:3000
 
 환경 변수: `PORT`(기본 3000), `HOST`(기본 0.0.0.0).
 
+## 배포 (systemd + Cloudflare Tunnel)
+
+서버(리눅스, Node 20 이상)에서:
+
+```bash
+git clone https://github.com/gamparda/bigdeal.git ~/bigdeal
+cd ~/bigdeal && ./deploy/deploy.sh      # 설치·업데이트 모두 이 한 줄 (기본 127.0.0.1:3100)
+```
+
+`deploy.sh`는 최신 코드를 받고, 의존성을 설치하고, systemd 서비스 `bigdeal`을 설치·재시작한 뒤 `/healthz`로 확인합니다.
+서비스는 `127.0.0.1`에서만 열리므로, Cloudflare Zero Trust → Networks → Tunnels → (터널) → Public Hostname에
+`bigdeal.<도메인>` → `http://127.0.0.1:3100` 을 추가해 공개합니다(웹소켓은 그대로 동작).
+
+- 로그: `journalctl -u bigdeal -f` / 상태: `systemctl status bigdeal`
+
 ## 내 서버에 올리기
 
 1. 서버에 Node.js 20 이상을 설치합니다.
