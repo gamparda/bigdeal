@@ -1,0 +1,21 @@
+{
+  "name": "bigdeal",
+  "version": "1.0.0",
+  "description": "빅딜 - 온라인 인수합병 보드게임",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test/run.js && node test/ai.js",
+    "bots": "node test/bots.js"
+  },
+  "dependencies": {
+    "compression": "^1.8.2",
+    "express": "^5.3.0",
+    "socket.io": "^4.8.4",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "socket.io-client": "^4.8.4"
+  }
+}
